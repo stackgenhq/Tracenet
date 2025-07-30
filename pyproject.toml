@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tracenet"
-version = "0.1.2"
+version = "0.1.4"
 authors = [
   { name = "Armaan Sayyad", email = "armaans999@gmail.com" },
   { name = "Aarav Aggarwal", email = "aarav.a0624@gmail.com" },
