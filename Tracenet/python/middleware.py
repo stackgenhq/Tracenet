@@ -17,7 +17,7 @@ import asyncio
 from dataclasses import dataclass
 
 # Default to Langfuse, but allow other implementations
-DEFAULT_TRACER = os.getenv('SGAI_TRACER', 'langfuse')
+DEFAULT_TRACER = os.getenv('TRACENET_TRACER', 'langfuse')
 
 # Global agent name - auto-read from environment variable
 _AGENT_NAME = os.getenv('AGENT_NAME')
@@ -83,7 +83,7 @@ def _setup_native_integration():
         if importlib.util.find_spec("agents"):
             import logfire
             logfire.configure(
-                service_name=os.getenv('SGAI_SERVICE_NAME', 'agent_service'),
+                service_name=os.getenv('TRACENET_SERVICE_NAME', 'agent_service'),
                 send_to_logfire=False
             )
             logfire.instrument_openai_agents()

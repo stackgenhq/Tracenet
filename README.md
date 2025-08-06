@@ -56,8 +56,8 @@ with start_generation("text_generation", model="gpt-4") as span:
 
 The package uses environment variables for configuration:
 
-- `Tracenet_TRACER`: The tracing backend to use (default: 'langfuse')
-- `Tracenet_SERVICE_NAME`: Service name for framework integrations (default: 'agent_service')
+- `TRACENET_TRACER`: The tracing backend to use (default: 'langfuse')
+- `TRACENET_SERVICE_NAME`: Service name for framework integrations (default: 'agent_service')
 - `AGENT_NAME`: Agent name for automatic tagging of all traces. Can be set programmatically or via environment variable (optional)
 
 For Langfuse backend:

@@ -50,7 +50,8 @@ LANGFUSE_HOST=http://localhost:3000
 
 # Agent Configuration
 AGENT_NAME=creative_story_agent
-tracenet_TRACER=langfuse
+TRACENET_TRACER=langfuse
+TRACENET_SERVICE_NAME=agent_service
 ```
 
 ## Running the Examples
@@ -102,8 +103,8 @@ set_agent_name('creative_story_agent')
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `tracenet_TRACER` | Tracing backend to use | `langfuse` |
-| `tracenet_SERVICE_NAME` | Service name for traces | `agent_service` |
+| `TRACENET_TRACER` | Tracing backend to use | `langfuse` |
+| `TRACENET_SERVICE_NAME` | Service name for traces | `agent_service` |
 | `AGENT_NAME` | Agent identifier for grouping traces | None |
 
 ## Best Practices
