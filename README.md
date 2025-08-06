@@ -3,7 +3,7 @@
 <div align="center">
 
 [![PyPI version](https://badge.fury.io/py/tracenet.svg)](https://badge.fury.io/py/tracenet)
-[![npm version](https://badge.fury.io/js/tracenet.svg)](https://badge.fury.io/js/tracenet)
+[![npm version](https://badge.fury.io/js/%40stackgen-ai%2Ftracenet.svg)](https://www.npmjs.com/package/@stackgen-ai/tracenet)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python Versions](https://img.shields.io/pypi/pyversions/tracenet.svg)](https://pypi.org/project/tracenet/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0%2B-blue)](https://www.typescriptlang.org/)
@@ -88,7 +88,7 @@ response = client.chat.completions.create(
 
 ```typescript
 // Import the package
-import { tracenet } from 'tracenet';
+import { tracenet } from '@stackgen-ai/tracenet';
 
 // Your existing code will now be traced automatically!
 import OpenAI from 'openai';
@@ -112,9 +112,9 @@ pip install tracenet
 ### TypeScript/JavaScript
 
 ```bash
-npm install tracenet
+npm install @stackgen-ai/tracenet
 # or
-yarn add tracenet
+yarn add @stackgen-ai/tracenet
 ```
 
 ## ✨ Features
@@ -202,13 +202,13 @@ with start_generation("text_gen", model="gpt-4") as span:
 #### Automatic Tracing
 
 ```typescript
-import { tracenet } from 'tracenet';  // Automatically sets up tracing
+import { tracenet } from '@stackgen-ai/tracenet';  // Automatically sets up tracing
 ```
 
 #### Manual Instrumentation
 
 ```typescript
-import { trace, startSpan, startGeneration } from 'tracenet';
+import { trace, startSpan, startGeneration } from '@stackgen-ai/tracenet';
 
 // Function decorator
 @trace({ name: "myFunction" })
