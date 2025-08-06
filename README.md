@@ -10,11 +10,11 @@
 
 **Universal tracing middleware for agent applications with seamless integration and powerful observability.**
 
-[Quick Start](#quick-start) •
-[Installation](#installation) •
-[Documentation](#documentation) •
-[Examples](#examples) •
-[Contributing](#contributing)
+[Quick Start](#-quick-start) •
+[Installation](#-installation) •
+[Features](#-features) •
+[Examples](#-examples) •
+[Contributing](#-contributing)
 
 </div>
 
