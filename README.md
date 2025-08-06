@@ -3,13 +3,15 @@
 <div align="center">
 
 [![PyPI version](https://badge.fury.io/py/tracenet.svg)](https://badge.fury.io/py/tracenet)
+[![npm version](https://badge.fury.io/js/tracenet.svg)](https://badge.fury.io/js/tracenet)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python Versions](https://img.shields.io/pypi/pyversions/tracenet.svg)](https://pypi.org/project/tracenet/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0%2B-blue)](https://www.typescriptlang.org/)
 
 **Universal tracing middleware for agent applications with seamless integration and powerful observability.**
 
-[Installation](#installation) •
 [Quick Start](#quick-start) •
+[Installation](#installation) •
 [Documentation](#documentation) •
 [Examples](#examples) •
 [Contributing](#contributing)
@@ -20,7 +22,15 @@
 
 ## 🌟 Overview
 
-Tracenet provides a zero-configuration tracing solution for AI/ML applications. It automatically detects and instruments your frameworks while offering powerful manual instrumentation capabilities when needed.
+Tracenet is a language-agnostic tracing middleware designed specifically for AI/ML applications. It provides automatic instrumentation for popular AI frameworks while offering powerful manual instrumentation capabilities when needed.
+
+### Key Benefits
+
+- 🚀 **Zero-Config Setup**: Just import and go - automatic framework detection and configuration
+- 🔄 **Language Agnostic**: First-class support for both Python and TypeScript
+- 🎯 **AI-First Design**: Built specifically for tracing AI/ML applications
+- 📊 **Rich Observability**: Detailed tracing for both automatic and manual instrumentation
+- 🔌 **Extensible**: Plugin architecture for custom tracing backends
 
 ### Architecture
 
@@ -55,75 +65,177 @@ graph TD
     style H fill:#fdd,stroke:#333,stroke-width:2px
 ```
 
-## ✨ Features
-
-- 🔄 **Zero-Configuration Setup**
-  - Just import and go - no complex configuration needed
-  - Automatic framework detection and integration
-
-- 🤖 **Comprehensive Framework Support**
-  - OpenAI Agents SDK
-  - Google ADK
-  - CrewAI
-  - LangChain
-  - And many more!
-
-- 🎯 **Flexible Instrumentation**
-  - Automatic framework integration
-  - Manual instrumentation when needed
-  - Rich context management
-
-- 🔌 **Extensible Backend System**
-  - Default Langfuse integration
-  - Expandable to other tracing systems
-
-- 🚀 **Full Async Support**
-  - Native async/await support
-  - Non-blocking operations
-
 ## 🚀 Quick Start
 
-### Installation
-
-```bash
-pip install tracenet
-```
-
-### Basic Usage
-
-The simplest way to use Tracenet is to just import it:
+### Python
 
 ```python
 # Just import the package - it automatically sets up tracing
 import tracenet
 
 # Your existing code will now be traced automatically!
+from openai import OpenAI
+client = OpenAI()
+
+response = client.chat.completions.create(
+    model="gpt-3.5-turbo",
+    messages=[{"role": "user", "content": "Hello!"}]
+)
+# The API call is automatically traced!
 ```
+
+### TypeScript
+
+```typescript
+// Import the package
+import { tracenet } from 'tracenet';
+
+// Your existing code will now be traced automatically!
+import OpenAI from 'openai';
+const client = new OpenAI();
+
+const response = await client.chat.completions.create({
+    model: "gpt-3.5-turbo",
+    messages: [{ role: "user", content: "Hello!" }]
+});
+// The API call is automatically traced!
+```
+
+## 📦 Installation
+
+### Python
+
+```bash
+pip install tracenet
+```
+
+### TypeScript/JavaScript
+
+```bash
+npm install tracenet
+# or
+yarn add tracenet
+```
+
+## ✨ Features
+
+### Framework Support
+
+| Framework | Python | TypeScript | Auto-Instrumentation |
+|-----------|---------|------------|---------------------|
+| OpenAI SDK | ✅ | ✅ | ✅ |
+| Anthropic | ✅ | ✅ | ✅ |
+| LangChain | ✅ | ✅ | ✅ |
+| LlamaIndex | ✅ | - | ✅ |
+| CrewAI | ✅ | - | ✅ |
+| Google ADK | ✅ | - | ✅ |
+| Autogen | ✅ | - | ✅ |
+| Instructor | ✅ | - | ✅ |
+| Guardrails | ✅ | - | ✅ |
+| Haystack | ✅ | - | ✅ |
+| VertexAI | ✅ | - | ✅ |
+| Groq | ✅ | - | ✅ |
+| BeeAI | ✅ | - | ✅ |
 
 ### Manual Instrumentation
 
-For more control, use the manual instrumentation features:
+Both Python and TypeScript support:
+
+- Function/Method Tracing
+- Context Managers/Spans
+- LLM Generation Tracking
+- Custom Attributes
+- Error Handling
+- Async Operations
+
+## ⚙️ Configuration
+
+### Environment Variables
+
+| Variable | Description | Default | Required |
+|----------|-------------|---------|----------|
+| `TRACENET_TRACER` | Tracing backend to use | `langfuse` | No |
+| `TRACENET_SERVICE_NAME` | Service name for traces | `agent_service` | No |
+| `AGENT_NAME` | Agent identifier for traces | None | No |
+
+### Langfuse Backend Configuration
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `LANGFUSE_PUBLIC_KEY` | Your Langfuse public key | Yes |
+| `LANGFUSE_SECRET_KEY` | Your Langfuse secret key | Yes |
+| `LANGFUSE_HOST` | Custom Langfuse host | No |
+
+## 📚 API Reference
+
+### Python API
+
+#### Automatic Tracing
+
+```python
+import tracenet  # Automatically sets up tracing
+```
+
+#### Manual Instrumentation
 
 ```python
 from tracenet import trace, start_span, start_generation
 
-# Decorator for automatic function tracing
+# Function decorator
 @trace(name="my_function")
 def my_function(arg1, arg2):
     return arg1 + arg2
 
-# Context manager for manual tracing
-with start_span("manual_operation") as span:
-    result = perform_operation()
+# Context manager
+with start_span("operation_name", tags=["tag1"]) as span:
+    result = operation()
     span.update(output=result)
 
-# Special handling for LLM generations
-with start_generation("text_generation", model="gpt-4") as span:
-    response = llm.generate("Hello!")
+# LLM Generation tracking
+with start_generation("text_gen", model="gpt-4") as span:
+    response = llm.generate("prompt")
     span.update(output=response)
 ```
 
-### Tracing Flow
+### TypeScript API
+
+#### Automatic Tracing
+
+```typescript
+import { tracenet } from 'tracenet';  // Automatically sets up tracing
+```
+
+#### Manual Instrumentation
+
+```typescript
+import { trace, startSpan, startGeneration } from 'tracenet';
+
+// Function decorator
+@trace({ name: "myFunction" })
+myFunction(arg1: string, arg2: string): string {
+    return arg1 + arg2;
+}
+
+// Context manager
+const span = await startSpan("operationName", { tags: ["tag1"] });
+try {
+    const result = await operation();
+    span.update({ output: result });
+} finally {
+    await span.end();
+}
+
+// LLM Generation tracking
+const genSpan = await startGeneration("textGen", { model: "gpt-4" });
+try {
+    const response = await llm.generate("prompt");
+    genSpan.update({ output: response });
+} finally {
+    await genSpan.end();
+}
+```
+
+## 🔍 Tracing Flow
 
 The following diagram shows how Tracenet handles different types of traces:
 
@@ -154,83 +266,52 @@ sequenceDiagram
     TN->>Backend: Close span
 ```
 
-## ⚙️ Configuration
+## 📖 Examples
 
-### Environment Variables
+For detailed examples, check out our example repositories:
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `TRACENET_TRACER` | Tracing backend to use | `langfuse` |
-| `TRACENET_SERVICE_NAME` | Service name for traces | `agent_service` |
-| `AGENT_NAME` | Agent identifier for traces | None |
-
-### Langfuse Backend Configuration
-
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `LANGFUSE_PUBLIC_KEY` | Yes | Your Langfuse public key |
-| `LANGFUSE_SECRET_KEY` | Yes | Your Langfuse secret key |
-| `LANGFUSE_HOST` | No | Custom Langfuse host |
-
-## 📚 API Reference
-
-### Automatic Tracing
-
-Just import the package and it will automatically:
-- Detect and instrument supported frameworks
-- Set up appropriate tracing backends
-- Configure default settings
-
-### Manual Instrumentation
-
-#### Decorators
-
-```python
-@trace(name="custom_name", tags=["tag1", "tag2"])
-def my_function():
-    pass
-```
-
-#### Context Managers
-
-```python
-with start_span("operation_name", tags=["tag1"]) as span:
-    result = operation()
-    span.update(output=result)
-
-with start_generation("text_gen", model="gpt-4") as span:
-    response = llm.generate("prompt")
-    span.update(output=response)
-```
-
-### Agent Configuration
-
-```python
-from tracenet import set_agent_name
-
-# Set agent name for all traces
-set_agent_name('MyAgentName')
-
-# Or use environment variable (recommended)
-# AGENT_NAME=MyProductionAgent
-```
-
-### Utility Functions
-
-```python
-from tracenet import flush
-
-# Manually flush traces to backend
-flush()
-```
+- [Python Examples](examples/python/)
+- [TypeScript Examples](examples/typescript/)
 
 ## 🤝 Contributing
 
 We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
 
+### Development Setup
+
+1. Clone the repository:
+```bash
+git clone https://github.com/stackgenhq/tracenet
+cd tracenet
+```
+
+2. Install dependencies:
+```bash
+# Python
+pip install -e ".[dev]"
+
+# TypeScript
+npm install
+```
+
+3. Run tests:
+```bash
+# Python
+pytest
+
+# TypeScript
+npm test
+```
+
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- [Langfuse](https://langfuse.com) for the amazing tracing backend
+- [OpenTelemetry](https://opentelemetry.io) for inspiration on observability patterns
+- All our [contributors](https://github.com/stackgenhq/tracenet/graphs/contributors)
 
 ---
 
