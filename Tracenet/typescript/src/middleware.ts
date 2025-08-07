@@ -198,6 +198,27 @@ export class SpanManager {
     // For child spans, we need to get the trace ID from the span
     return this.span?.traceId || null;
   }
+
+  /**
+   * Apply agent name tag to this span and trace (if it's a root span)
+   * This is called after span creation to ensure agent name is consistently applied
+   */
+  applyAgentNameTag(): void {
+    if (_AGENT_NAME) {
+      try {
+        if (this.trace) {
+          // For root traces, update the trace with agent name tag
+          this.trace.update({ tags: [_AGENT_NAME] });
+        }
+        if (this.span) {
+          // Update span with agent name tag
+          this.span.update({ tags: [_AGENT_NAME] });
+        }
+      } catch (error) {
+        console.warn('Could not add agent name tag to span:', error);
+      }
+    }
+  }
 }
 
 // ============================================================================
@@ -322,6 +343,9 @@ class TracingMiddleware {
       this.langfuse, 
       this.currentTraceContext || undefined
     );
+    
+    // Add agent name tag if set (similar to Python version)
+    span.applyAgentNameTag();
     
     const spanId = `${options.name}_${Date.now()}_${Math.random()}`;
     this.activeSpans.set(spanId, span);
