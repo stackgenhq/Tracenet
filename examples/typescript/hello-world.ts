@@ -1,8 +1,12 @@
 import 'dotenv/config';
 import { Agent, run } from '@openai/agents';
 import '@stackgen-ai/tracenet';
-import { createManualSpan, traceMethod } from '@stackgen-ai/tracenet';
+import { createManualSpan, traceMethod, setAgentName } from '@stackgen-ai/tracenet';
 //Will  autointrument tracing for all common agent frameworks
+
+// Set agent name for all traces - this will tag all traces with 'CreativeStoryAgent'
+// This can also be set via environment variable: AGENT_NAME=CreativeStoryAgent
+setAgentName('CreativeStoryAgent');
 
 // Function with decorator for automatic tracing
 class StoryProcessor {
