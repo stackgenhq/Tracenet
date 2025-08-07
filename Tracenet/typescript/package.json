@@ -1,7 +1,7 @@
 {
   "name": "@stackgen-ai/tracenet",
-  "version": "0.1.1",
-  "description": "Universal tracing middleware for agent applications with support for multiple tracing backends",
+  "version": "0.1.5",
+  "description": "Universal tracing middleware for LLM applications and AI agents with comprehensive observability",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
@@ -46,10 +46,14 @@
     "tracing",
     "observability",
     "openai",
-    "agents",
+    "llm",
+    "ai-agents",
     "langfuse",
     "instrumentation",
-    "monitoring"
+    "monitoring",
+    "langchain",
+    "anthropic",
+    "llm-observability"
   ],
   "repository": {
     "type": "git",
