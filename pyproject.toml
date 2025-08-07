@@ -4,12 +4,12 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tracenet"
-version = "0.1.4"
+version = "0.1.5"
 authors = [
   { name = "Armaan Sayyad", email = "armaans999@gmail.com" },
   { name = "Aarav Aggarwal", email = "aarav.a0624@gmail.com" },
 ]
-description = "Universal tracing middleware for agent applications with support for multiple tracing backends"
+description = "Universal tracing middleware for LLM applications and AI agents with comprehensive observability"
 readme = "README.md"
 requires-python = ">=3.8"
 classifiers = [

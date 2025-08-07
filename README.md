@@ -8,7 +8,7 @@
 [![Python Versions](https://img.shields.io/pypi/pyversions/tracenet.svg)](https://pypi.org/project/tracenet/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0%2B-blue)](https://www.typescriptlang.org/)
 
-**Universal tracing middleware for agent applications with seamless integration and powerful observability.**
+**Universal tracing middleware for LLM-powered applications with seamless integration and powerful observability.**
 
 [Quick Start](#-quick-start) •
 [Installation](#-installation) •
@@ -22,7 +22,24 @@
 
 ## 🌟 Overview
 
-Tracenet is a language-agnostic tracing middleware designed specifically for AI/ML applications. It provides automatic instrumentation for popular AI frameworks while offering powerful manual instrumentation capabilities when needed.
+Tracenet is a specialized tracing middleware designed for Large Language Model (LLM) applications and AI agents. It provides comprehensive observability for applications using LLMs, autonomous AI agents, and other generative AI components.
+
+### Why Tracenet?
+
+Modern LLM applications face several critical challenges:
+- **Complexity**: LLM interactions are complex, involving multiple steps, retries, and chain-of-thought processes
+- **Observability Gap**: Traditional APM tools don't understand LLM-specific concepts like prompt engineering, token usage, or completion quality
+- **Integration Overhead**: Manually instrumenting each LLM interaction is time-consuming and error-prone
+
+Tracenet solves these challenges by providing:
+- **Zero-Config Auto-Instrumentation**: Automatically captures LLM interactions, tokens, latency, and costs
+- **AI-Native Design**: Purpose-built for LLM applications with deep understanding of AI patterns
+- **Universal Integration**: Works with any LLM framework or provider while maintaining consistent observability
+
+Unlike general-purpose tracing tools, Tracenet is specifically designed for LLM applications, offering:
+- Native understanding of LLM concepts (prompts, completions, tokens)
+- Automatic framework detection for popular LLM libraries
+- Built-in support for common AI patterns and architectures
 
 ### Key Benefits
 
