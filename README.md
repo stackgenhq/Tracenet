@@ -1,4 +1,4 @@
-# Tracenet
+<h1 align="center">Tracenet</h1>
 
 <div align="center">
 
